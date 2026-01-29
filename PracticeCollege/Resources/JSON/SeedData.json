@@ -1,0 +1,371 @@
+{
+  "roles": [
+    { "code": "user", "title": "Пользователь", "rank": 10 },
+    { "code": "manager", "title": "Менеджер", "rank": 20 },
+    { "code": "admin", "title": "Администратор", "rank": 30 }
+  ],
+  "countries": [
+    { "code": "DE", "name": "Germany" },
+    { "code": "JP", "name": "Japan" },
+    { "code": "US", "name": "United States" }
+  ],
+  "manufacturers": [
+    { "name": "Acme Books", "website": "https://example.com", "countryCode": "US" },
+    { "name": "Nordic Print", "website": null, "countryCode": "DE" }
+  ],
+  "dimensionPresets": [
+    { "code": "compact", "title": "Compact", "lengthCm": 18.0, "widthCm": 12.0, "heightCm": 2.0, "weightKg": 0.3 },
+    { "code": "standard", "title": "Standard", "lengthCm": 21.0, "widthCm": 14.8, "heightCm": 3.0, "weightKg": 0.6 },
+    { "code": "large", "title": "Large", "lengthCm": 24.0, "widthCm": 17.0, "heightCm": 4.0, "weightKg": 0.9 },
+    { "code": "xl", "title": "XL", "lengthCm": 30.0, "widthCm": 21.0, "heightCm": 5.0, "weightKg": 1.4 },
+    { "code": "xxl", "title": "XXL", "lengthCm": 35.0, "widthCm": 25.0, "heightCm": 6.0, "weightKg": 2.0 }
+  ],
+  "categories": [
+    { "name": "Books", "parentName": null },
+    { "name": "Fiction", "parentName": "Books" },
+    { "name": "Classics", "parentName": "Fiction" },
+    { "name": "Non-fiction", "parentName": "Books" }
+  ],
+  "orderStatuses": [
+    { "code": "new", "title": "Новый", "rank": 10 },
+    { "code": "paid", "title": "Оплачен", "rank": 20 },
+    { "code": "done", "title": "Завершен", "rank": 30 },
+    { "code": "cancelled", "title": "Отменен", "rank": 40 }
+  ],
+  "paymentMethods": [
+    { "code": "card", "title": "Карта" },
+    { "code": "cash", "title": "Наличные" }
+  ],
+  "products": [
+    {
+      "sku": "BK-0001",
+      "name": "The Great Gatsby (1925 cover)",
+      "description": "Classic novel edition (demo item)",
+      "price": 1200.0,
+      "oldPrice": 1500.0,
+      "discountPercent": 20,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Gatsby_Cover_1925_Retouched.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0002",
+      "name": "Moby-Dick (cover)",
+      "description": "Demo cover from commons",
+      "price": 980.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Moby_Dick_for_Wikicommons.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "standard",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0003",
+      "name": "Pride and Prejudice (1894 binding)",
+      "description": "Victorian binding (demo)",
+      "price": 1050.0,
+      "oldPrice": 1200.0,
+      "discountPercent": 12,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/AUSTEN%281894%29%20Pride%20and%20prejudice%20%2815811958311%29.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "compact",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0004",
+      "name": "Generic Book Cover",
+      "description": "Placeholder demo item",
+      "price": 450.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "large",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0005",
+      "name": "Crime & Mystery Bundle",
+      "description": "Fiction demo item",
+      "price": 1120.0,
+      "oldPrice": 1400.0,
+      "discountPercent": 20,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0006",
+      "name": "World History: Short Guide",
+      "description": "Non-fiction demo title",
+      "price": 890.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "xl",
+      "categoryName": "Non-fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0007",
+      "name": "Japanese Tales Collection",
+      "description": "Demo item with JP country",
+      "price": 1340.0,
+      "oldPrice": 1600.0,
+      "discountPercent": 16,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Moby_Dick_for_Wikicommons.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "JP",
+      "dimensionCode": "compact",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0008",
+      "name": "Minimalist Notebook (Hardcover)",
+      "description": "Demo product: looks like a book",
+      "price": 320.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "compact",
+      "categoryName": "Books",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0009",
+      "name": "Classic Poems Anthology",
+      "description": "Classics demo item",
+      "price": 1010.0,
+      "oldPrice": 1100.0,
+      "discountPercent": 8,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Gatsby_Cover_1925_Retouched.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0010",
+      "name": "Beginner Programming (Textbook)",
+      "description": "Non-fiction / education",
+      "price": 1500.0,
+      "oldPrice": 1900.0,
+      "discountPercent": 21,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "xxl",
+      "categoryName": "Non-fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0011",
+      "name": "Modern Fiction: City Stories",
+      "description": "Fiction demo item",
+      "price": 760.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0012",
+      "name": "Classic Library Edition (Gold)",
+      "description": "Premium classics edition",
+      "price": 2100.0,
+      "oldPrice": 2500.0,
+      "discountPercent": 16,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/AUSTEN%281894%29%20Pride%20and%20prejudice%20%2815811958311%29.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "xl",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0013",
+      "name": "Non-fiction: Psychology Basics",
+      "description": "Demo book for filters",
+      "price": 990.0,
+      "oldPrice": 1200.0,
+      "discountPercent": 17,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Moby_Dick_for_Wikicommons.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Non-fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0014",
+      "name": "Fiction: Space Adventure",
+      "description": "Sci-fi style demo item",
+      "price": 1150.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "JP",
+      "dimensionCode": "large",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0015",
+      "name": "Classic Drama Collection",
+      "description": "Classics demo",
+      "price": 980.0,
+      "oldPrice": 1300.0,
+      "discountPercent": 25,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Gatsby_Cover_1925_Retouched.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "compact",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0016",
+      "name": "Non-fiction: Business Handbook",
+      "description": "Demo item, high price highlight",
+      "price": 1750.0,
+      "oldPrice": 2000.0,
+      "discountPercent": 12,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "xxl",
+      "categoryName": "Non-fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0017",
+      "name": "Books: Starter Pack",
+      "description": "General category demo item",
+      "price": 540.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "US",
+      "dimensionCode": "standard",
+      "categoryName": "Books",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0018",
+      "name": "Fiction: Romantic Novel",
+      "description": "Fiction demo item",
+      "price": 680.0,
+      "oldPrice": 800.0,
+      "discountPercent": 15,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Moby_Dick_for_Wikicommons.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "compact",
+      "categoryName": "Fiction",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0019",
+      "name": "Classics: Illustrated Edition",
+      "description": "Premium art-like demo item",
+      "price": 2400.0,
+      "oldPrice": 3000.0,
+      "discountPercent": 20,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/AUSTEN%281894%29%20Pride%20and%20prejudice%20%2815811958311%29.jpg",
+      "manufacturerName": "Acme Books",
+      "countryCode": "JP",
+      "dimensionCode": "xl",
+      "categoryName": "Classics",
+      "isActive": true
+    },
+    {
+      "sku": "BK-0020",
+      "name": "Non-fiction: Travel Notes",
+      "description": "Demo item for sorting/search",
+      "price": 430.0,
+      "oldPrice": null,
+      "discountPercent": null,
+      "imageURL": "https://commons.wikimedia.org/wiki/Special:FilePath/Book_cover_.jpg",
+      "manufacturerName": "Nordic Print",
+      "countryCode": "DE",
+      "dimensionCode": "large",
+      "categoryName": "Non-fiction",
+      "isActive": true
+    }
+  ],
+  "users": [
+    {
+      "email": "user@test.com",
+      "phone": "+491111111111",
+      "name": "Demo User",
+      "password": "Password123",
+      "roleCode": "user"
+    },
+    {
+      "email": "manager@test.com",
+      "phone": "+493333333333",
+      "name": "Demo Manager",
+      "password": "Password123",
+      "roleCode": "manager"
+    },
+    {
+      "email": "admin@test.com",
+      "phone": "+492222222222",
+      "name": "Demo Admin",
+      "password": "Password123",
+      "roleCode": "admin"
+    }
+  ],
+  "cartItems": [
+    { "userEmail": "user@test.com", "productSku": "BK-0002", "quantity": 1 },
+    { "userEmail": "user@test.com", "productSku": "BK-0004", "quantity": 2 },
+    { "userEmail": "manager@test.com", "productSku": "BK-0010", "quantity": 1 },
+    { "userEmail": "admin@test.com", "productSku": "BK-0019", "quantity": 1 }
+  ],
+  "orders": [
+    {
+      "userEmail": "user@test.com",
+      "statusCode": "paid",
+      "paymentMethodCode": "card",
+      "comment": "Seed order",
+      "items": [
+        { "productSku": "BK-0001", "quantity": 1, "unitPrice": 1200.0 },
+        { "productSku": "BK-0002", "quantity": 1, "unitPrice": 980.0 }
+      ]
+    },
+    {
+      "userEmail": "manager@test.com",
+      "statusCode": "new",
+      "paymentMethodCode": "cash",
+      "comment": "Seed order (manager)",
+      "items": [
+        { "productSku": "BK-0011", "quantity": 2, "unitPrice": 760.0 }
+      ]
+    }
+  ]
+}
