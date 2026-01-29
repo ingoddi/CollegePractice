@@ -6,11 +6,27 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		1101B4162F2B761600BA5D23 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11AD8F1A2F2A0CCD007AC01F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 11AD8F212F2A0CCD007AC01F;
+			remoteInfo = PracticeCollege;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		1101B4122F2B761600BA5D23 /* PracticeCollegeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PracticeCollegeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11AD8F222F2A0CCD007AC01F /* PracticeCollege.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PracticeCollege.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		1101B4132F2B761600BA5D23 /* PracticeCollegeTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PracticeCollegeTests;
+			sourceTree = "<group>";
+		};
 		11AD8F242F2A0CCD007AC01F /* PracticeCollege */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PracticeCollege;
@@ -19,6 +35,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1101B40F2F2B761600BA5D23 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11AD8F1F2F2A0CCD007AC01F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				11AD8F242F2A0CCD007AC01F /* PracticeCollege */,
+				1101B4132F2B761600BA5D23 /* PracticeCollegeTests */,
 				11AD8F232F2A0CCD007AC01F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				11AD8F222F2A0CCD007AC01F /* PracticeCollege.app */,
+				1101B4122F2B761600BA5D23 /* PracticeCollegeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +73,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1101B4112F2B761600BA5D23 /* PracticeCollegeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1101B4182F2B761600BA5D23 /* Build configuration list for PBXNativeTarget "PracticeCollegeTests" */;
+			buildPhases = (
+				1101B40E2F2B761600BA5D23 /* Sources */,
+				1101B40F2F2B761600BA5D23 /* Frameworks */,
+				1101B4102F2B761600BA5D23 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1101B4172F2B761600BA5D23 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1101B4132F2B761600BA5D23 /* PracticeCollegeTests */,
+			);
+			name = PracticeCollegeTests;
+			packageProductDependencies = (
+			);
+			productName = PracticeCollegeTests;
+			productReference = 1101B4122F2B761600BA5D23 /* PracticeCollegeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		11AD8F212F2A0CCD007AC01F /* PracticeCollege */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 11AD8F2F2F2A0CCF007AC01F /* Build configuration list for PBXNativeTarget "PracticeCollege" */;
@@ -80,6 +128,10 @@
 				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
+					1101B4112F2B761600BA5D23 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 11AD8F212F2A0CCD007AC01F;
+					};
 					11AD8F212F2A0CCD007AC01F = {
 						CreatedOnToolsVersion = 26.2;
 					};
@@ -100,11 +152,19 @@
 			projectRoot = "";
 			targets = (
 				11AD8F212F2A0CCD007AC01F /* PracticeCollege */,
+				1101B4112F2B761600BA5D23 /* PracticeCollegeTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1101B4102F2B761600BA5D23 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11AD8F202F2A0CCD007AC01F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +175,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1101B40E2F2B761600BA5D23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11AD8F1E2F2A0CCD007AC01F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +191,57 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		1101B4172F2B761600BA5D23 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 11AD8F212F2A0CCD007AC01F /* PracticeCollege */;
+			targetProxy = 1101B4162F2B761600BA5D23 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		1101B4192F2B761600BA5D23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 54QQ5J8QD7;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = practice.test.app.PracticeCollegeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PracticeCollege.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PracticeCollege";
+			};
+			name = Debug;
+		};
+		1101B41A2F2B761600BA5D23 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 54QQ5J8QD7;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = practice.test.app.PracticeCollegeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PracticeCollege.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PracticeCollege";
+			};
+			name = Release;
+		};
 		11AD8F2D2F2A0CCF007AC01F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -321,6 +438,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1101B4182F2B761600BA5D23 /* Build configuration list for PBXNativeTarget "PracticeCollegeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1101B4192F2B761600BA5D23 /* Debug */,
+				1101B41A2F2B761600BA5D23 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		11AD8F1D2F2A0CCD007AC01F /* Build configuration list for PBXProject "PracticeCollege" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

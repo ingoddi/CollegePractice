@@ -18,8 +18,6 @@ final class AuditLog {
     var actionRaw: String     // EntityAction.rawValue
     var details: String?
     var createdAt: Date
-
-    // кто сделал
     var user: User?
 
     var action: EntityAction {

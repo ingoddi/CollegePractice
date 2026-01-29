@@ -218,6 +218,7 @@ struct CartView: View {
                     )
                 }
             }
+            .animation(.spring(response: 0.3, dampingFraction: 0.85), value: cart.items.count)
             .padding(.vertical, 6)
         }
     }
@@ -246,6 +247,7 @@ struct CartView: View {
                                 }
                             }
                         }
+                        try await Task.sleep(nanoseconds: 2_000_000_000) // 2.0s
                         await MainActor.run {
                             self.generatedFileURL = url
                             self.isProcessingOrder = false
@@ -328,25 +330,29 @@ struct CartView: View {
     }
 
     private func increment(_ item: CartItem) {
-        item.quantity += 1
-        item.cart?.updatedAt = Date()
-        do { try context.save() } catch { print("increment error:", error) }
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.85)) {
+            item.quantity += 1
+            item.cart?.updatedAt = Date()
+            do { try context.save() } catch { print("increment error:", error) }
+        }
     }
 
     private func decrement(_ item: CartItem) {
-        if item.quantity > 1 {
-            item.quantity -= 1
-            item.cart?.updatedAt = Date()
-            do { try context.save() } catch { print("decrement error:", error) }
-        } else {
-            if let cart = item.cart, let index = cart.items.firstIndex(of: item) {
-                cart.items.remove(at: index)
-            }
-            context.delete(item)
-            do {
-                try context.save()
-            } catch {
-                print("delete item error:", error)
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.85)) {
+            if item.quantity > 1 {
+                item.quantity -= 1
+                item.cart?.updatedAt = Date()
+                do { try context.save() } catch { print("decrement error:", error) }
+            } else {
+                if let cart = item.cart, let index = cart.items.firstIndex(of: item) {
+                    cart.items.remove(at: index)
+                }
+                context.delete(item)
+                do {
+                    try context.save()
+                } catch {
+                    print("delete item error:", error)
+                }
             }
         }
     }
@@ -373,8 +379,11 @@ struct CartView: View {
         }
         let total = cartTotal(cart)
 
+        // Animate cart clearing
+        try awaitMainAnimation {
+            cart.items.removeAll()
+        }
         for item in cart.items { context.delete(item) }
-        cart.items.removeAll()
         cart.updatedAt = Date()
 
         try context.save()
@@ -419,6 +428,14 @@ struct CartView: View {
         let st = OrderStatus(code: code, title: title, rank: rank)
         context.insert(st)
         return st
+    }
+
+    // Helper to run an animated update on main actor
+    @MainActor
+    private func awaitMainAnimation(_ updates: @escaping () -> Void) throws {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+            updates()
+        }
     }
 }
 

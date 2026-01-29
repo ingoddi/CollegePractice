@@ -11,6 +11,8 @@ import SwiftUI
 struct SearchBar: View {
     @Binding var text: String
     let placeholder: String
+    
+    @FocusState private var isFocused: Bool
 
     var body: some View {
         HStack(spacing: 8) {
@@ -21,10 +23,13 @@ struct SearchBar: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled(true)
                 .foregroundStyle(Color.app(.textPrimary))
+                .focused($isFocused)
+                .submitLabel(.search)
 
             if !text.isEmpty {
                 Button {
                     text = ""
+                    isFocused = false
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Color.app(.textSecondary))
@@ -42,5 +47,9 @@ struct SearchBar: View {
                         .stroke(Color.app(.border), lineWidth: 1)
                 )
         )
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isFocused = true
+        }
     }
 }

@@ -14,6 +14,9 @@ struct ProductCardView: View {
         self.onQuantityChange = onQuantityChange
     }
     @State private var quantity: Int = 0
+    @State private var tapBounce: CGFloat = 1.0
+    @State private var minusPressed: Bool = false
+    @State private var plusPressed: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -60,68 +63,97 @@ struct ProductCardView: View {
                 
                 priceRow
 
-                if quantity == 0 {
-                    Button(action: {
-                        quantity = 1
-                        onAddToCart()
-                        onQuantityChange(quantity)
-                    }) {
-                        HStack {
-                            Spacer()
-                            Text("В корзину")
-                                .font(.system(size: 14, weight: .semibold))
-                            Spacer()
+                ZStack {
+                    if quantity == 0 {
+                        Button(action: {
+                            tapBounce = 0.9
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                quantity = 1
+                            }
+                            onAddToCart()
+                            onQuantityChange(quantity)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                                tapBounce = 1.0
+                            }
+                        }) {
+                            HStack {
+                                Spacer()
+                                Text("В корзину")
+                                    .font(.system(size: 14, weight: .semibold))
+                                Spacer()
+                            }
+                            .padding(.vertical, 10)
+                            .background(Color.app(.surface2))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.app(.border), lineWidth: 1)
+                            )
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .frame(height: 40)
                         }
-                        .padding(.vertical, 10)
+                        .buttonStyle(.plain)
+                        .transition(.asymmetric(insertion: .scale.combined(with: .opacity), removal: .opacity))
+                    } else {
+                        HStack(spacing: 0) {
+                            Button(action: {
+                                minusPressed = true
+                                withAnimation(.spring(response: 0.2, dampingFraction: 0.75)) {
+                                    if quantity > 1 {
+                                        quantity -= 1
+                                    } else {
+                                        quantity = 0
+                                    }
+                                }
+                                onQuantityChange(quantity)
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                                    minusPressed = false
+                                }
+                            }) {
+                                Text("-")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .scaleEffect(minusPressed ? 0.9 : 1.0)
+                                    .animation(.spring(response: 0.2, dampingFraction: 0.6), value: minusPressed)
+                            }
+                            .buttonStyle(.plain)
+
+                            Text("\(quantity)")
+                                .font(.system(size: 14, weight: .semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .animation(.easeInOut(duration: 0.15), value: quantity)
+
+                            Button(action: {
+                                plusPressed = true
+                                withAnimation(.spring(response: 0.2, dampingFraction: 0.75)) {
+                                    quantity += 1
+                                }
+                                onQuantityChange(quantity)
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                                    plusPressed = false
+                                }
+                            }) {
+                                Text("+")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .scaleEffect(plusPressed ? 0.9 : 1.0)
+                                    .animation(.spring(response: 0.2, dampingFraction: 0.6), value: plusPressed)
+                            }
+                            .buttonStyle(.plain)
+                        }
                         .background(Color.app(.surface2))
                         .overlay(
                             RoundedRectangle(cornerRadius: 12)
                                 .stroke(Color.app(.border), lineWidth: 1)
                         )
                         .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .frame(height: 40)
+                        .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity), removal: .scale.combined(with: .opacity)))
                     }
-                    .buttonStyle(.plain)
-                } else {
-                    HStack(spacing: 0) {
-                        Button(action: {
-                            if quantity > 1 {
-                                quantity -= 1
-                                onQuantityChange(quantity)
-                            } else {
-                                quantity = 0
-                                onQuantityChange(quantity)
-                            }
-                        }) {
-                            Text("-")
-                                .font(.system(size: 18, weight: .bold))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 10)
-                        }
-                        .buttonStyle(.plain)
-
-                        Text("\(quantity)")
-                            .font(.system(size: 14, weight: .semibold))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-
-                        Button(action: {
-                            quantity += 1
-                            onQuantityChange(quantity)
-                        }) {
-                            Text("+")
-                                .font(.system(size: 18, weight: .bold))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 10)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    .background(Color.app(.surface2))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.app(.border), lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
+                .animation(.spring(response: 0.25, dampingFraction: 0.85, blendDuration: 0.2), value: quantity)
 
                 if canEdit {
                     Button(action: onEdit) {

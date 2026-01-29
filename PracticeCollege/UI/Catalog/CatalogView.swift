@@ -69,6 +69,7 @@ struct CatalogView: View {
                 canDelete: isAdmin
             )
         }
+        .simultaneousGesture(TapGesture().onEnded { dismissKeyboard() })
     }
 
     // MARK: - Permissions
@@ -254,5 +255,11 @@ struct CatalogView: View {
         user.cart = cart
         return cart
     }
+
+    #if os(iOS)
+    private func dismissKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+    #endif
 }
 
